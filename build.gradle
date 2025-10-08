@@ -19,9 +19,7 @@ targetCompatibility = '17'
 
 tasks.withType(JavaCompile) {
     options.encoding = 'UTF-8'
-    // Enable parameter names at runtime so Spring can resolve @PathVariable and other args
-    // without requiring explicit names on the annotations.
-    options.compilerArgs += ['-parameters']
+    options.compilerArgs += ['-parameters'] // Add this flag to enable parameter name reflection
 }
 
 dependencies {
@@ -30,6 +28,8 @@ dependencies {
     // Spring Framework 6.x (latest stable)
     implementation group: 'org.springframework', name: 'spring-webmvc', version: '6.2.1'
     implementation group: 'org.springframework', name: 'spring-tx', version: '6.2.1'
+    implementation group: 'org.springframework', name: 'spring-orm', version: '6.2.1'
+    implementation group: 'org.springframework', name: 'spring-context', version: '6.2.1'
 
     // Spring Security 6.x (latest stable)
     implementation group: 'org.springframework.security', name: 'spring-security-web', version: '6.4.2'
@@ -45,6 +45,22 @@ dependencies {
     implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.18.2'
     implementation group: 'com.fasterxml.jackson.core', name: 'jackson-core', version: '2.18.2'
     implementation group: 'com.fasterxml.jackson.core', name: 'jackson-annotations', version: '2.18.2'
+
+    // Spring Data JPA
+    implementation group: 'org.springframework.data', name: 'spring-data-jpa', version: '3.2.6'
+
+    // Hibernate and JPA
+    implementation group: 'org.hibernate', name: 'hibernate-core', version: '6.2.13.Final'
+
+    // MySQL Driver
+    implementation group: 'com.mysql', name: 'mysql-connector-j', version: '8.2.0'
+
+    // Validation
+    implementation group: 'org.hibernate.validator', name: 'hibernate-validator', version: '8.0.1.Final'
+
+    // Test dependencies
+    testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
 }
 
 test {
